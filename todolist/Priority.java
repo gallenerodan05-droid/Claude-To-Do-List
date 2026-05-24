@@ -9,7 +9,7 @@ public enum Priority {
 
    public static Priority fromString(String var0) {
       try {
-         return valueOf(var0.toUpperCase());
+         return Priority.valueOf(var0.toUpperCase());
       } catch (IllegalArgumentException var2) {
          return null;
       }

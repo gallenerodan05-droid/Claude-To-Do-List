@@ -22,11 +22,30 @@ public class Task {
     public boolean  isMarked()       { return marked; }
 
     // Setters
-    public void setDescription(String description) { this.description = description; }
-    public void setDueDate(String dueDate)         { this.dueDate = dueDate; }
-    public void setPriority(Priority priority)     { this.priority = priority; }
-    public void setMarked(boolean marked)          { this.marked = marked; }
+  public void setDescription(String description) { 
+        this.description = description != null ? description : this.description; 
+    }
+    
+    public void setDueDate(String dueDate) { 
+        this.dueDate = dueDate != null ? dueDate : this.dueDate; 
+    }
+    
+    public void setPriority(Priority priority) { 
+        this.priority = priority != null ? priority : this.priority; 
+    }
+    
+    public void setMarked(boolean marked) { 
+        this.marked = marked; 
+    }
 
+    // Convenience methods (recommended)
+    public void markAsDone() { 
+        this.marked = true; 
+    }
+    
+    public void markAsUndone() { 
+        this.marked = false; 
+    }
     @Override
     public String toString() {
         String status = marked ? "[DONE]" : "[    ]";
