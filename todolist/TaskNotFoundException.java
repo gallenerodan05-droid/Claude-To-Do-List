@@ -7,5 +7,5 @@
 public class TaskNotFoundException extends Exception {
     public TaskNotFoundException(int index) {
         super("No task found at index " + index + ".");
-    }
+    }// this is basically better because it is custom exception. It's cooler so yeah.
 }

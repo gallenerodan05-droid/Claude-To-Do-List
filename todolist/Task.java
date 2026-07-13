@@ -23,7 +23,8 @@ public class Task {
 
     // Setters
   public void setDescription(String description) { 
-        this.description = description != null ? description : this.description; 
+        this.description = description != null ? description : this.description;  
+        // if input is not empty/null  replace the old value
     }
     
     public void setDueDate(String dueDate) { 

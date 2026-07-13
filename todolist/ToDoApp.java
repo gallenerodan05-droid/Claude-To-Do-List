@@ -38,16 +38,16 @@ public class ToDoApp {
                     case 10 -> { System.out.println("Goodbye."); return; }
                     default -> System.out.println("Invalid choice.");
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("Please enter a number.");
-                scanner.nextLine();
+                } catch (InputMismatchException e) {
+                    System.out.println("Please enter a number.");
+                    scanner.nextLine();
             } catch (TaskNotFoundException e) {
                 // ── CONCEPT: Custom Exception ─────────────────────────────────
                 // We catch OUR exception specifically, not bare Exception.
                 // The message is meaningful — no more "An error occurred!"
                 System.out.println("Error: " + e.getMessage());
             } catch (IOException e) {
-                System.out.println("File error: " + e.getMessage());
+                System.out.println("File error: " + e.getMessage());    
             }
         }
     }
@@ -82,10 +82,10 @@ public class ToDoApp {
             throw new TaskNotFoundException(index); // ← custom exception thrown here
         }
         return index;
-    }
+    }   
 
 
-    // ─────────────────────────────────────────────────────────────────────────
+    // 
 
     private void printMenu() {
         System.out.println("""
@@ -109,7 +109,9 @@ public class ToDoApp {
         tasks.add(new Task(description, dueDate, priority));
         System.out.println("Task added!");
     }
+    
 
+// this lowkey a helper method
     private String promptDueDate() {
         while (true) {
             System.out.print("Due date (YYYY-MM-DD): ");
@@ -178,7 +180,7 @@ public class ToDoApp {
         switch (choice) {
             case 1 -> t.setDescription(promptNonEmpty("New description: "));
             case 2 -> t.setDueDate(promptDueDate());
-            case 3 -> t.setPriority(promptPriority());
+            case 3 -> t.setPriority(promptPriority()) ;
             default -> System.out.println("Invalid choice.");
         }
         System.out.println("Task updated!");
